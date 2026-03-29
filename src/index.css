@@ -1,0 +1,855 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Modern Negra";
+  src: url("/fonts/Modern Negra Demo.ttf") format("truetype");
+}
+
+:root {
+  --color-yellow: #e7d393;
+  --color-white-100: #efefef;
+  --font-sans: "Mona Sans", sans-serif;
+  --font-modern-negra: "Modern Negra", sans-serif;
+  --font-serif: "DM Serif Text", serif;
+}
+
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  background-color: #000;
+  color: #fff;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+main {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+video {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+@layer utilities {
+  .flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .col-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .abs-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(to bottom, #fff, #898989);
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .radial-gradient {
+    background: radial-gradient(circle at center, #434343 0%, #000 50%, transparent 100%);
+  }
+
+  .masked-img {
+    mask-image: url("/images/mask-img.png");
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: 50%;
+  }
+}
+
+@layer components {
+  nav {
+    position: fixed;
+    z-index: 50;
+    width: 100%;
+  }
+
+  nav div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    margin-inline: auto;
+    padding: 1.25rem;
+  }
+
+  nav p {
+    margin-bottom: -0.5rem;
+    font-family: var(--font-modern-negra);
+    font-size: 1.875rem;
+  }
+
+  nav a {
+    cursor: pointer;
+    font-size: 0.875rem;
+    text-wrap: nowrap;
+  }
+
+  nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.75rem;
+  }
+
+  .noisy {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("/images/noise.png");
+  }
+
+  #hero {
+    position: relative;
+    z-index: 10;
+    min-height: 100dvh;
+    width: 100%;
+    border: 1px solid transparent;
+  }
+
+  #hero h1 {
+    margin-top: 10rem;
+    font-family: var(--font-modern-negra);
+    font-size: 6rem;
+    line-height: 1;
+    text-align: center;
+  }
+
+  #hero .left-leaf {
+    position: absolute;
+    bottom: -5rem;
+    left: 0;
+    width: 33.333333%;
+  }
+
+  #hero .right-leaf {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 6rem;
+  }
+
+  #hero .body {
+    position: absolute;
+    top: auto;
+    left: 50%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    transform: translateX(-50%);
+  }
+
+  #hero .body .content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5rem;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  #hero .body .content p:nth-of-type(2) {
+    max-width: 36rem;
+    font-family: var(--font-modern-negra);
+    font-size: 3.75rem;
+    color: var(--color-yellow);
+  }
+
+  #hero .body .content p:last-of-type {
+    text-align: center;
+  }
+
+  #hero .view-cocktails {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+    font-size: 1.125rem;
+  }
+
+  #hero .view-cocktails p {
+    text-align: left;
+  }
+
+  #hero .view-cocktails a {
+    text-align: center;
+    font-weight: 600;
+    opacity: 0.8;
+  }
+
+  #cocktails {
+    position: relative;
+    min-height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  #cocktails #c-left-leaf {
+    position: absolute;
+    top: -5rem;
+    left: 0;
+    width: 33.333333%;
+  }
+
+  #cocktails #c-right-leaf {
+    position: absolute;
+    top: -5rem;
+    right: 0;
+    width: 33.333333%;
+  }
+
+  .list {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 5rem;
+    width: 100%;
+    margin-inline: auto;
+    padding-top: 10rem;
+    padding-inline: 1.25rem;
+  }
+
+  .list .popular,
+  .list .loved {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  .list .loved {
+    padding-bottom: 5rem;
+  }
+
+  .list h2 {
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  .list ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .list ul li {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .list ul li h3 {
+    font-family: var(--font-modern-negra);
+    font-size: 1.25rem;
+    color: var(--color-yellow);
+  }
+
+  .list ul li p {
+    font-size: 0.875rem;
+  }
+
+  .list ul li span {
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  #about {
+    width: 100%;
+    min-height: 100vh;
+    margin-inline: auto;
+    padding: 7rem 1.25rem;
+  }
+
+  #about .content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  #about .content h2 {
+    max-width: 32rem;
+    font-family: var(--font-modern-negra);
+    font-size: 3rem;
+  }
+
+  #about .content .sub-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  #about .content .sub-content p {
+    font-size: 1.125rem;
+  }
+
+  #about .content .sub-content div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  #about .content .sub-content span {
+    color: var(--color-yellow);
+    font-size: 3rem;
+    font-weight: 700;
+  }
+
+  #about .badge {
+    display: inline-block;
+    margin-bottom: 2rem;
+    border-radius: 9999px;
+    background-color: #fff;
+    padding: 0.5rem 1rem;
+    color: #000;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  #about .top-grid,
+  #about .bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding-inline: 1.25rem;
+  }
+
+  #about .top-grid {
+    margin-bottom: 1.25rem;
+  }
+
+  #about .top-grid > div,
+  #about .bottom-grid > div {
+    position: relative;
+    height: 18rem;
+    overflow: hidden;
+    border-radius: 1.5rem;
+  }
+
+  #about .top-grid img,
+  #about .bottom-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #art {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    margin-top: 5rem;
+    padding: 1.25rem;
+    background: radial-gradient(circle at center, #434343 0%, #000 50%, transparent 100%);
+  }
+
+  #art h2 {
+    position: relative;
+    margin-bottom: 2rem;
+    font-family: var(--font-modern-negra);
+    font-size: 6rem;
+    line-height: 1;
+    text-align: center;
+    text-wrap: nowrap;
+    color: #505050;
+  }
+
+  #art .content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    margin-top: 10rem;
+  }
+
+  #art .cocktail-img {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100%;
+    height: 50vh;
+    overflow: hidden;
+    border-radius: 2rem;
+    transform: translateX(-50%);
+  }
+
+  .masked-container h2 {
+    margin-top: 8rem;
+    margin-bottom: 2.5rem;
+    font-family: var(--font-modern-negra);
+    font-size: 2.25rem;
+    text-align: center;
+    color: #fff;
+  }
+
+  .masked-container div {
+    position: absolute;
+    bottom: 13rem;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-inline: 1.25rem;
+    opacity: 0;
+    transform: translateX(-50%);
+  }
+
+  .masked-container div h3 {
+    width: 20rem;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    text-align: center;
+    color: #fff;
+  }
+
+  .masked-container div p {
+    font-size: 1.125rem;
+  }
+
+  #menu {
+    position: relative;
+    width: 100%;
+    margin-top: 0;
+    padding: 5rem 1.25rem;
+    background: radial-gradient(circle at center, #434343 0%, #000 50%, transparent 100%);
+  }
+
+  #menu #m-left-leaf {
+    position: absolute;
+    bottom: -5rem;
+    left: 0;
+    width: 33.333333%;
+    object-fit: contain;
+  }
+
+  #menu #m-right-leaf {
+    position: absolute;
+    top: -10rem;
+    right: 0;
+    width: 25%;
+    object-fit: contain;
+  }
+
+  #menu .cocktail-tabs {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 5rem;
+  }
+
+  #menu .cocktail-tabs button {
+    cursor: pointer;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 0.5rem;
+    font-family: var(--font-modern-negra);
+    font-size: 1.25rem;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  #menu .cocktail-tabs button:hover {
+    color: var(--color-yellow);
+    border-color: var(--color-yellow);
+  }
+
+  #menu .content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  #menu .content .arrows {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  #menu .content .arrows button {
+    max-width: 9rem;
+    cursor: pointer;
+    color: #fff;
+    transition: color 0.2s ease;
+  }
+
+  #menu .content .arrows button:hover {
+    color: var(--color-yellow);
+  }
+
+  #menu .content .arrows button span {
+    display: none;
+    font-family: var(--font-modern-negra);
+    font-size: 1.875rem;
+    line-height: 1;
+  }
+
+  #menu .cocktail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2.5rem;
+  }
+
+  #menu .cocktail img {
+    height: 60vh;
+    object-fit: contain;
+  }
+
+  #menu .recipe {
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    width: 100%;
+  }
+
+  #menu .recipe .info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  #menu .recipe .info #title {
+    max-width: 10rem;
+    font-family: var(--font-modern-negra);
+    font-size: 1.875rem;
+    color: var(--color-yellow);
+  }
+
+  #menu .recipe .details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    text-align: left;
+  }
+
+  #menu .recipe .details h2 {
+    font-family: var(--font-serif);
+    font-size: 1.875rem;
+  }
+
+  #menu .recipe .details p {
+    padding-right: 1.25rem;
+  }
+
+  #contact {
+    position: relative;
+    width: 100%;
+    margin-top: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #434343 0%, #000 50%, transparent 100%);
+    padding-inline: 1rem;
+    text-align: center;
+  }
+
+  #contact #f-left-leaf {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 33.333333%;
+    pointer-events: none;
+  }
+
+  #contact #f-right-leaf {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: none;
+    pointer-events: none;
+  }
+
+  #contact .content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    width: 100%;
+    min-height: 100dvh;
+    margin-inline: auto;
+    padding-block: 4rem;
+  }
+
+  #contact .content h2 {
+    transform: translateY(1.25rem);
+    font-family: var(--font-modern-negra);
+    font-size: 3rem;
+  }
+
+  #contact .content h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    text-transform: uppercase;
+  }
+
+  #contact .content p {
+    font-size: 0.875rem;
+  }
+
+  #contact .drink-img {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 33.333333%;
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 640px) {
+  #menu .cocktail-tabs {
+    margin-bottom: 8rem;
+  }
+}
+
+@media (min-width: 768px) {
+  video {
+    height: 80%;
+    object-fit: contain;
+  }
+
+  #cocktails #c-left-leaf,
+  #cocktails #c-right-leaf {
+    top: auto;
+    bottom: 0;
+    width: fit-content;
+  }
+
+  .list {
+    flex-direction: row;
+  }
+
+  .list .popular,
+  .list .loved {
+    width: fit-content;
+  }
+
+  .list .loved {
+    padding-bottom: 0;
+  }
+
+  #about .content h2 {
+    font-size: 3.75rem;
+  }
+
+  #about .content .sub-content {
+    grid-column: span 4 / span 4;
+  }
+
+  #about .content .sub-content div {
+    gap: 0.5rem;
+  }
+
+  #about .top-grid,
+  #about .bottom-grid {
+    padding-inline: 0;
+  }
+
+  #about .bottom-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  #art h2 {
+    font-size: 20vw;
+  }
+
+  #art .content {
+    flex-direction: row;
+    margin-top: 0;
+    margin-bottom: 4rem;
+  }
+
+  #art .cocktail-img {
+    top: 50%;
+    width: 60vw;
+    height: 70vh;
+    transform: translateX(-50%) translateY(-50%);
+  }
+
+  .masked-container h2 {
+    font-size: 3rem;
+  }
+
+  .masked-container div {
+    bottom: 1.25rem;
+    padding-inline: 0;
+  }
+
+  .masked-container div h3 {
+    width: 100%;
+    font-size: 3rem;
+  }
+
+  #menu {
+    margin-top: 10rem;
+  }
+
+  #menu #m-left-leaf,
+  #menu #m-right-leaf {
+    width: fit-content;
+  }
+
+  #menu .cocktail-tabs {
+    max-width: 72rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5rem;
+    margin-inline: auto;
+  }
+
+  #menu .cocktail-tabs button {
+    font-size: 1.875rem;
+  }
+
+  #menu .content .arrows button span {
+    display: block;
+  }
+
+  #menu .recipe {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  #menu .recipe .details {
+    max-width: 28rem;
+  }
+
+  #menu .recipe .details h2 {
+    font-size: 3rem;
+  }
+
+  #menu .recipe .details p {
+    font-size: 1.125rem;
+  }
+
+  #contact {
+    margin-top: 5rem;
+  }
+
+  #contact .content h2 {
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 1024px) {
+  #about .content {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  #menu .recipe {
+    position: absolute;
+  }
+
+  #menu .recipe .info {
+    transform: translateY(5rem);
+  }
+
+  #contact #f-left-leaf {
+    width: fit-content;
+  }
+
+  #contact #f-right-leaf {
+    display: block;
+  }
+
+  #contact .content {
+    padding-block: 3.5rem;
+  }
+
+  #contact .content h2 {
+    font-size: 3.75rem;
+  }
+
+  #contact .content p {
+    font-size: 1.5rem;
+  }
+
+  #contact .drink-img {
+    width: 24rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  #about .top-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  #contact .content h3 {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .list {
+    padding-inline: 0;
+  }
+
+  .list ul li h3 {
+    font-size: 1.875rem;
+  }
+
+  #about {
+    padding-inline: 0;
+  }
+
+  #menu {
+    padding-inline: 0;
+  }
+
+  #contact .content {
+    padding-block: 8rem;
+  }
+
+  #contact .content h2 {
+    font-size: 6rem;
+  }
+
+  #contact .content h3 {
+    font-size: 1.125rem;
+  }
+
+  #contact .content p {
+    font-size: 1.875rem;
+  }
+}
